@@ -93,6 +93,13 @@
   margin: 0 0 .5em;
 }
 
+// PayPal renders plain <select> elements: match the archive filter dropdowns.
+.merch-buy select {
+  @extend .filter-select;
+  width: 100%;
+  min-width: auto;
+}
+
 .merch-cart {
   grid-column: 1 / -1;
 }
