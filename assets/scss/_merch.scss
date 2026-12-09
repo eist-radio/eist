@@ -45,8 +45,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3em;
-  height: 4em;
+  width: 2.4em;
+  height: 3em;
   padding: 0;
   border: none;
   background: transparent;
@@ -54,12 +54,13 @@
   opacity: .85;
   filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6));
 
+  // Rounded triangle to match the play button.
   &::before {
     content: "";
-    width: 0;
-    height: 0;
-    border-top: 1.2em solid transparent;
-    border-bottom: 1.2em solid transparent;
+    width: .9em;
+    height: 1.1em;
+    background: $eist-secondary;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4 4L16 12L4 20Z' stroke='black' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   &:hover {
@@ -75,13 +76,11 @@
 .merch-prev {
   left: .25em;
 
-  &::before { border-right: 1.1em solid $eist-secondary; }
+  &::before { transform: scaleX(-1); }
 }
 
 .merch-next {
   right: .25em;
-
-  &::before { border-left: 1.1em solid $eist-secondary; }
 }
 
 .merch-dots {
