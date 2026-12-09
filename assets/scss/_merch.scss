@@ -42,24 +42,47 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 2.2em;
-  height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3em;
+  height: 4em;
+  padding: 0;
   border: none;
-  border-radius: 50%;
-  background: $eist;
-  color: $eist-secondary;
-  font-size: 1em;
-  line-height: 1;
+  background: transparent;
   cursor: pointer;
   opacity: .85;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6));
+
+  &::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: 1.2em solid transparent;
+    border-bottom: 1.2em solid transparent;
+  }
 
   &:hover {
     opacity: 1;
   }
+
+  &:focus-visible {
+    outline: 2px solid $eist-secondary;
+    outline-offset: 2px;
+  }
 }
 
-.merch-prev { left: .5em; }
-.merch-next { right: .5em; }
+.merch-prev {
+  left: .25em;
+
+  &::before { border-right: 1.1em solid $eist-secondary; }
+}
+
+.merch-next {
+  right: .25em;
+
+  &::before { border-left: 1.1em solid $eist-secondary; }
+}
 
 .merch-dots {
   display: flex;
@@ -93,11 +116,33 @@
   margin: 0 0 .5em;
 }
 
+// The PayPal widget repeats the product description above every button.
+// The page text carries it once instead.
+.merch-buy .item-description {
+  display: none;
+}
+
 // PayPal renders plain <select> elements: match the archive filter dropdowns.
+// PayPal styles them through an ID selector, so the box properties need
+// !important to win.
 .merch-buy select {
   @extend .filter-select;
   width: 100%;
   min-width: auto;
+  padding: .7rem 2.5rem .7rem 1rem !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  border-radius: 8px !important;
+  background-image: none;
+}
+
+.merch-buy select:hover,
+.merch-buy select:focus {
+  border-color: $eist-secondary !important;
+}
+
+// Recolour PayPal's own dropdown chevron instead of drawing a second one.
+.merch-buy .selectContainer::after {
+  border-color: transparent transparent $eist-secondary $eist-secondary !important;
 }
 
 .merch-cart {

@@ -19,4 +19,6 @@ draft = false
     id = "PYNL47NHHJ6LS"
 +++
 
-Riki Matsuda x éist t-shirt. Limited run of 200, no restock.
+Riki Matsuda x éist t-shirt, screen printed on Stanley Stella Creator 2.0 180 GSM shirts (70% organic, 30% recycled cotton).
+
+Limited run of 200, no restock.

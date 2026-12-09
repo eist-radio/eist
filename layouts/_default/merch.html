@@ -18,8 +18,8 @@
             {{- end }}
         </div>
         {{- if gt (len .) 1 }}
-        <button type="button" class="merch-nav merch-prev" data-merch-prev aria-label="Previous photo">&larr;</button>
-        <button type="button" class="merch-nav merch-next" data-merch-next aria-label="Next photo">&rarr;</button>
+        <button type="button" class="merch-nav merch-prev" data-merch-prev aria-label="Previous photo"></button>
+        <button type="button" class="merch-nav merch-next" data-merch-next aria-label="Next photo"></button>
         <div class="merch-dots" data-merch-dots>
             {{- range $i, $_ := . }}
             <button type="button" aria-label="Photo {{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>
