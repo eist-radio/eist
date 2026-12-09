@@ -1,0 +1,98 @@
+// Merch page (content/merch, layouts/_default/merch.html)
+
+.merch-carousel {
+  position: relative;
+  margin: 1em 0 1.5em;
+}
+
+.merch-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: 4px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $eist-secondary;
+    outline-offset: 4px;
+  }
+}
+
+.merch-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
+
+.merch-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.2em;
+  height: 2.2em;
+  border: none;
+  border-radius: 50%;
+  background: $eist;
+  color: $eist-secondary;
+  font-size: 1em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: .85;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.merch-prev { left: .5em; }
+.merch-next { right: .5em; }
+
+.merch-dots {
+  display: flex;
+  justify-content: center;
+  gap: .5em;
+  margin-top: .7em;
+
+  button {
+    width: .6em;
+    height: .6em;
+    padding: 0;
+    border: 1px solid $eist-secondary;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    &[aria-current="true"] {
+      background: $eist-secondary;
+    }
+  }
+}
+
+.merch-buy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.merch-option h3 {
+  margin: 0 0 .5em;
+}
+
+.merch-cart {
+  grid-column: 1 / -1;
+}
