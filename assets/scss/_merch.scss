@@ -111,14 +111,25 @@
   margin-top: 1em;
 }
 
-.merch-option h3 {
+.merch-option > h3 {
   margin: 0 0 .5em;
+  font-size: 1.2rem;
 }
 
 // PayPal renders the product title and price as h3 elements, with the price
 // nested inside the title. A fixed rem size stops the nested one growing.
-.merch-buy h3 {
-  font-size: 1rem;
+.merch-buy paypal-add-to-cart-button h3 {
+  font-size: .85rem;
+}
+
+// Keep each title on one line on desktop, so a long title in one column
+// does not push its form below the form in the other column.
+@media (min-width: 768px) {
+  .merch-buy .item-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
 }
 
 // The PayPal widget repeats the product description above every button.
