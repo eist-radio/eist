@@ -1,0 +1,166 @@
+// Merch page (content/merch, layouts/_default/merch.html)
+
+.merch-carousel {
+  position: relative;
+  margin: 1em 0 1.5em;
+}
+
+.merch-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: 4px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $eist-secondary;
+    outline-offset: 4px;
+  }
+}
+
+.merch-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
+
+.merch-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4em;
+  height: 3em;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: .85;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6));
+
+  // Rounded triangle to match the play button.
+  &::before {
+    content: "";
+    width: .9em;
+    height: 1.1em;
+    background: $eist-secondary;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4 4L16 12L4 20Z' stroke='black' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $eist-secondary;
+    outline-offset: 2px;
+  }
+}
+
+.merch-prev {
+  left: .25em;
+
+  &::before { transform: scaleX(-1); }
+}
+
+.merch-next {
+  right: .25em;
+}
+
+.merch-dots {
+  display: flex;
+  justify-content: center;
+  gap: .5em;
+  margin-top: .7em;
+
+  button {
+    width: .6em;
+    height: .6em;
+    padding: 0;
+    border: 1px solid $eist-secondary;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    &[aria-current="true"] {
+      background: $eist-secondary;
+    }
+  }
+}
+
+.merch-buy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.merch-option > h3 {
+  margin: 0 0 .5em;
+  font-size: 1.2rem;
+}
+
+// PayPal renders the product title and price as h3 elements, with the price
+// nested inside the title. A fixed rem size stops the nested one growing.
+.merch-buy paypal-add-to-cart-button h3 {
+  font-size: .85rem;
+}
+
+// Keep each title on one line on desktop, so a long title in one column
+// does not push its form below the form in the other column.
+@media (min-width: 768px) {
+  .merch-buy .item-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// The PayPal widget repeats the product description above every button.
+// The page text carries it once instead.
+.merch-buy .item-description {
+  display: none;
+}
+
+// PayPal renders plain <select> elements: match the archive filter dropdowns.
+// PayPal styles them through an ID selector, so the box properties need
+// !important to win.
+.merch-buy select {
+  @extend .filter-select;
+  width: 100%;
+  min-width: auto;
+  padding: .7rem 2.5rem .7rem 1rem !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  border-radius: 8px !important;
+  background-image: none;
+}
+
+.merch-buy select:hover,
+.merch-buy select:focus {
+  border-color: $eist-secondary !important;
+}
+
+// Recolour PayPal's own dropdown chevron instead of drawing a second one.
+.merch-buy .selectContainer::after {
+  border-color: transparent transparent $eist-secondary $eist-secondary !important;
+}
+
+.merch-cart {
+  grid-column: 1 / -1;
+}

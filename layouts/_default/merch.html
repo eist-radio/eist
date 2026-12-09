@@ -1,0 +1,127 @@
+{{ define "header" }}
+{{ partial "header.html" . }}
+{{ end }}
+{{ define "main" }}
+<main class="site-main section-inner thin merch">
+    <h1>{{ .Title }}</h1>
+
+    {{- $photos := where (.Resources.Match "images/*") "ResourceType" "image" -}}
+    {{- with $photos }}
+    <div class="merch-carousel" data-merch-carousel>
+        <div class="merch-track" data-merch-track tabindex="0" aria-label="T-shirt photos">
+            {{- range $i, $img := . }}
+            {{- $pic := $img.Resize "1200x webp q80" }}
+            <figure class="merch-slide">
+                <img src="{{ $pic.RelPermalink }}" width="{{ $pic.Width }}" height="{{ $pic.Height }}"
+                     alt="{{ $.Title }} photo {{ add $i 1 }}" {{ if gt $i 0 }}loading="lazy"{{ end }}>
+            </figure>
+            {{- end }}
+        </div>
+        {{- if gt (len .) 1 }}
+        <button type="button" class="merch-nav merch-prev" data-merch-prev aria-label="Previous photo"></button>
+        <button type="button" class="merch-nav merch-next" data-merch-next aria-label="Next photo"></button>
+        <div class="merch-dots" data-merch-dots>
+            {{- range $i, $_ := . }}
+            <button type="button" aria-label="Photo {{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>
+            {{- end }}
+        </div>
+        {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="content">
+        {{ .Content }}
+    </div>
+
+    {{- with .Params.paypal }}
+    <div class="merch-buy" data-merch-paypal data-merchant-id="{{ .merchant_id }}">
+        {{- range .buttons }}
+        <div class="merch-option">
+            <h3>{{ .label }}</h3>
+            <paypal-add-to-cart-button data-id="{{ .id }}"></paypal-add-to-cart-button>
+        </div>
+        {{- end }}
+        <div class="merch-cart">
+            <paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
+        </div>
+    </div>
+    {{- end }}
+
+    <script>
+    (function () {
+        function initCarousel(root) {
+            if (!root || root.dataset.ready) return;
+            root.dataset.ready = "1";
+            var track = root.querySelector("[data-merch-track]");
+            var slides = track.children;
+            var dots = root.querySelectorAll("[data-merch-dots] button");
+            function current() {
+                return Math.round(track.scrollLeft / track.clientWidth);
+            }
+            function go(i) {
+                var n = slides.length;
+                i = (i + n) % n;
+                track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+            }
+            var prev = root.querySelector("[data-merch-prev]");
+            var next = root.querySelector("[data-merch-next]");
+            if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+            if (next) next.addEventListener("click", function () { go(current() + 1); });
+            dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+            track.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+                if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+            });
+            track.addEventListener("scroll", function () {
+                var c = current();
+                dots.forEach(function (d, i) {
+                    if (i === c) d.setAttribute("aria-current", "true");
+                    else d.removeAttribute("aria-current");
+                });
+            }, { passive: true });
+        }
+
+        // PayPal cart buttons. cart.js is loaded once per visit; on later
+        // Turbo navigations back to this page we only re-render the buttons.
+        var CART_JS = "https://www.paypalobjects.com/ncp/cart/cart.js";
+        function renderPaypal(root) {
+            if (!root || root.dataset.ready || typeof cartPaypal === "undefined") return;
+            root.dataset.ready = "1";
+            root.querySelectorAll("paypal-add-to-cart-button").forEach(function (el) {
+                cartPaypal.AddToCart({ id: el.dataset.id });
+            });
+            cartPaypal.Cart({ id: "pp-view-cart" });
+        }
+        function initPaypal(root) {
+            if (!root) return;
+            if (typeof cartPaypal !== "undefined") { renderPaypal(root); return; }
+            var existing = document.querySelector('script[src="' + CART_JS + '"]');
+            if (existing) {
+                existing.addEventListener("load", function () { renderPaypal(document.querySelector("[data-merch-paypal]")); });
+                return;
+            }
+            var s = document.createElement("script");
+            s.src = CART_JS;
+            s.dataset.merchantId = root.dataset.merchantId;
+            s.onload = function () { renderPaypal(document.querySelector("[data-merch-paypal]")); };
+            document.head.appendChild(s);
+        }
+
+        function init() {
+            initCarousel(document.querySelector("[data-merch-carousel]"));
+            initPaypal(document.querySelector("[data-merch-paypal]"));
+        }
+
+        init();
+        if (!window.__merchInitBound) {
+            window.__merchInitBound = true;
+            document.addEventListener("turbo:load", init);
+            document.addEventListener("turbo:frame-load", init);
+        }
+    })();
+    </script>
+</main>
+{{ end }}
+{{ define "footer" }}
+{{ partialCached "footer.html" . }}
+{{ end }}
