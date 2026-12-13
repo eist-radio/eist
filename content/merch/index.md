@@ -25,6 +25,7 @@ Featuring an original design by Riki depicting the éist studio upstairs and an 
 Limited run of 200, no restock.
 
 <div class="merch-notice">
+
 **Please note, t-shirts are available for collection from Cork City only.**
 
 As a small volunteer-run team, we do not have the resources to facilitate delivery - sorry!
