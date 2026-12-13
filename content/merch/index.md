@@ -19,6 +19,16 @@ draft = false
     id = "PYNL47NHHJ6LS"
 +++
 
-Riki Matsuda x éist t-shirt, screen printed on Stanley Stella Creator 2.0 180 GSM shirts (70% organic, 30% recycled cotton).
-
+The Riki Matsuda x éist t-shirt: featuring an original design by Riki depicting the éist studio upstairs and an ‘éist isteach’ party downstairs in plugd records, screen printed on Stanley/Stella Creator 2.0 shirts (180 GSM 70% organic cotton / 30% recycled cotton).
 Limited run of 200, no restock.
+
+Please note, these are available for collection only, from Cork City.
+As a small volunteer-run team, we do not have the resources to facilitate delivery at this time, apologies for the inconvenience - it’s a busy time of year for most!
+When ordering, you may add multiple colours / sizes to your cart (max 5 per person).
+Your ordered shirt(s) will be held for you until picked up.
+Collection will be available from éist volunteers at plugd records (T12 X9Y9) at the following dates / times, with more to be added:
+
+- Tuesday 15th December 3-5pm
+- Thursday 17th December 3-5pm
+- Saturday 19th December 11am-6pm (DOSE Social)
+- Sunday 20th December 11am-3pm
