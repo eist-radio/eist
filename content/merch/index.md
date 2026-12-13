@@ -24,8 +24,13 @@ draft = false
 Featuring an original design by Riki depicting the éist studio upstairs and an ‘éist isteach’ party downstairs in plugd records, screen printed on Stanley/Stella Creator 2.0 shirts (180 GSM 70% organic cotton / 30% recycled cotton).
 Limited run of 200, no restock.
 
-**Please note, these are available for collection only, from Cork City.**
+<div class="merch-notice">
+
+**Please note, t-shirts are available for collection from Cork City only.**
+
 As a small volunteer-run team, we do not have the resources to facilitate delivery - sorry!
+
+</div>
 
 When ordering, you can add multiple colours / sizes to your cart (max 5 per person).
 Your ordered shirt(s) will be held for you until picked up.

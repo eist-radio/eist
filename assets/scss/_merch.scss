@@ -164,3 +164,21 @@
 .merch-cart {
   grid-column: 1 / -1;
 }
+
+// Collection-only note: inverted colours so it stands out.
+.merch-notice {
+  background: $eist-secondary;
+  color: $eist;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+
+  p {
+    margin: 0;
+    color: inherit;
+  }
+
+  p + p {
+    margin-top: 0.5rem;
+  }
+}
