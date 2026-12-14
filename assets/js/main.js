@@ -74,9 +74,17 @@ document.addEventListener("turbo:load", () => {
     const burgerBtn = document.getElementById('burger-btn');
     const headerMenu = document.getElementById('header-menu');
 
+    // The header height changes with the inline player row and the iOS
+    // safe area inset, so measure it rather than guessing a fixed value.
+    const syncMenuOffset = () => {
+        if (!header || !headerMenu) return;
+        headerMenu.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
+    };
+
     const openMenuOverlay = () => {
         if (menuOpen) return;
         menuOpen = true;
+        syncMenuOffset();
         document.body.classList.add('header--menu-open');
         burgerBtn?.classList.add('burger--active');
         burgerBtn?.setAttribute('aria-expanded', 'true');
@@ -247,6 +255,9 @@ document.addEventListener("turbo:load", () => {
     if (header !== null) {
         // Hamburger button
         listen('#burger-btn', "click", toggleMenuOverlay);
+        window.addEventListener('resize', throttle(() => {
+            if (menuOpen) syncMenuOffset();
+        }, 100));
 
         listen('#share-btn', "click", shareMobileMenu);
         listen('#toc-btn', "click", toggleToc);

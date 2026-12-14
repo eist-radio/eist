@@ -479,8 +479,11 @@ table {
   -webkit-overflow-scrolling: touch;
   justify-content: flex-start;
   align-items: center;
-  padding-top: 80px;  // Account for header height
-  padding-bottom: 2rem;
+  // Clear the fixed header. main.js sets --header-height from the measured
+  // header, which includes the inline player row and the iOS safe area
+  // inset. The fallback covers the moment before the script runs.
+  padding-top: calc(var(--header-height, calc(80px + env(safe-area-inset-top, 0px))) + 1rem);
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
 }
 
 .header-menu-nav-list {
