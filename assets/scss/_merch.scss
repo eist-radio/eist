@@ -50,7 +50,7 @@
   background: transparent;
 
   &::backdrop {
-    background: rgba(0, 0, 0, .92);
+    background: $eist;
   }
 
   &:focus {
