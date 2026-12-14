@@ -10,7 +10,7 @@
     <div class="merch-carousel" data-merch-carousel>
         <div class="merch-track" data-merch-track tabindex="0" aria-label="T-shirt photos">
             {{- range $i, $img := . }}
-            {{- $pic := $img.Resize "1200x webp q80" }}
+            {{- $pic := $img.Resize "1600x webp q100" }}
             <figure class="merch-slide">
                 <img src="{{ $pic.RelPermalink }}" width="{{ $pic.Width }}" height="{{ $pic.Height }}"
                      alt="{{ $.Title }} photo {{ add $i 1 }}" {{ if gt $i 0 }}loading="lazy"{{ end }}>
