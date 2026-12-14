@@ -33,12 +33,13 @@ As a small volunteer-run team, we do not have the resources to facilitate delive
 
 Collection will be available from éist volunteers at plugd records (T12 X9Y9) at the following dates / times, with more to be added:
 
-- Tuesday 15th December 3-5pm
-- Thursday 17th December 3-5pm
-- Saturday 19th December 11am-6pm (DOSE Social)
-- Sunday 20th December 11am-3pm
-- Tuesday 22nd December 3-5pm
-- Wednesday 23rd December 3-5pm
+- Tuesday 15th December    3-5pm
+- Thursday 17th December   3-5pm
+- Friday 18th December     3-5pm
+- Saturday 19th December   11-6pm (DOSE Social)
+- Sunday 20th December     11-3pm
+- Tuesday 22nd December    3-5pm
+- Wednesday 23rd December  3-5pm
 
 When ordering, you can add multiple colours / sizes to your cart (max 5 per person).
 Your ordered shirt(s) will be held for you until picked up.
