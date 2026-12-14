@@ -86,22 +86,29 @@
                     else d.removeAttribute("aria-current");
                 });
             }, { passive: true });
-            initZoom(root, track);
+            initZoom(root, track, go);
         }
 
         // Lightbox: click a photo to open it full screen. Click the photo
         // again to toggle between fit-to-screen and zoomed in.
-        function initZoom(root, track) {
+        function initZoom(root, track, go) {
             var dialog = root.querySelector("[data-merch-zoom]");
             if (!dialog || typeof dialog.showModal !== "function") return;
             var pane = dialog.querySelector("[data-merch-zoom-pane]");
             var big = pane.querySelector("img");
+            var photos = Array.prototype.slice.call(track.querySelectorAll("img[data-full]"));
+            var index = 0;
+            function show(i) {
+                var n = photos.length;
+                index = (i + n) % n;
+                pane.classList.remove("is-zoomed");
+                big.src = photos[index].dataset.full;
+                big.alt = photos[index].alt;
+            }
             track.addEventListener("click", function (e) {
                 var img = e.target.closest("img[data-full]");
                 if (!img) return;
-                pane.classList.remove("is-zoomed");
-                big.src = img.dataset.full;
-                big.alt = img.alt;
+                show(photos.indexOf(img));
                 dialog.showModal();
                 // Focus the dialog itself, not the close button: iOS draws a
                 // focus ring on the button otherwise.
@@ -120,9 +127,32 @@
                 }
             });
             pane.addEventListener("click", function () { dialog.close(); });
+
+            // Swipe left or right to change photo. Only when zoomed out, so
+            // a swipe on a zoomed photo still pans around it.
+            var startX = null, startY = 0;
+            pane.addEventListener("touchstart", function (e) {
+                if (e.touches.length !== 1 || pane.classList.contains("is-zoomed")) { startX = null; return; }
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            pane.addEventListener("touchend", function (e) {
+                if (startX === null) return;
+                var dx = e.changedTouches[0].clientX - startX;
+                var dy = e.changedTouches[0].clientY - startY;
+                startX = null;
+                if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+                show(dx < 0 ? index + 1 : index - 1);
+            });
+            dialog.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+                if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+            });
             root.querySelector("[data-merch-zoom-close]").addEventListener("click", function () { dialog.close(); });
             dialog.addEventListener("close", function () {
                 big.removeAttribute("src");
+                // Leave the carousel on the photo the lightbox ended on.
+                go(index);
                 // The dialog returns focus to the carousel, and iOS draws its
                 // focus outline. The lightbox only opens from a click, so
                 // there is no keyboard position to keep.
