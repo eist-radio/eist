@@ -142,6 +142,11 @@ expiryDate = ["expiryDate"]
   #   weight = 8
 
   [[menu.main]]
+    name = "merch"
+    url = "merch/"
+    weight = 8
+
+  [[menu.main]]
     name = "support"
     url = "support/"
     weight = 9
