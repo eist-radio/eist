@@ -37,6 +37,8 @@ Collection will be available from éist volunteers at plugd records (T12 X9Y9) a
 - Thursday 17th December 3-5pm
 - Saturday 19th December 11am-6pm (DOSE Social)
 - Sunday 20th December 11am-3pm
+- Tuesday 22nd December 3-5pm
+- Wednesday 23rd December 3-5pm
 
 When ordering, you can add multiple colours / sizes to your cart (max 5 per person).
 Your ordered shirt(s) will be held for you until picked up.
