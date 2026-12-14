@@ -11,8 +11,10 @@
         <div class="merch-track" data-merch-track tabindex="0" aria-label="T-shirt photos">
             {{- range $i, $img := . }}
             {{- $pic := $img.Resize "1600x webp q100" }}
+            {{- $full := $img.Process "webp q100" }}
             <figure class="merch-slide">
                 <img src="{{ $pic.RelPermalink }}" width="{{ $pic.Width }}" height="{{ $pic.Height }}"
+                     data-full="{{ $full.RelPermalink }}"
                      alt="{{ $.Title }} photo {{ add $i 1 }}" {{ if gt $i 0 }}loading="lazy"{{ end }}>
             </figure>
             {{- end }}
@@ -26,6 +28,12 @@
             {{- end }}
         </div>
         {{- end }}
+        <dialog class="merch-zoom" data-merch-zoom aria-label="Zoomed photo">
+            <button type="button" class="merch-zoom-close" data-merch-zoom-close aria-label="Close">&times;</button>
+            <div class="merch-zoom-pane" data-merch-zoom-pane>
+                <img alt="">
+            </div>
+        </dialog>
     </div>
     {{- end }}
 
@@ -79,6 +87,39 @@
                     else d.removeAttribute("aria-current");
                 });
             }, { passive: true });
+            initZoom(root, track);
+        }
+
+        // Lightbox: click a photo to open it full screen. Click the photo
+        // again to toggle between fit-to-screen and zoomed in.
+        function initZoom(root, track) {
+            var dialog = root.querySelector("[data-merch-zoom]");
+            if (!dialog || typeof dialog.showModal !== "function") return;
+            var pane = dialog.querySelector("[data-merch-zoom-pane]");
+            var big = pane.querySelector("img");
+            track.addEventListener("click", function (e) {
+                var img = e.target.closest("img[data-full]");
+                if (!img) return;
+                pane.classList.remove("is-zoomed");
+                big.src = img.dataset.full;
+                big.alt = img.alt;
+                dialog.showModal();
+            });
+            big.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var r = big.getBoundingClientRect();
+                var fx = (e.clientX - r.left) / r.width;
+                var fy = (e.clientY - r.top) / r.height;
+                pane.classList.toggle("is-zoomed");
+                if (pane.classList.contains("is-zoomed")) {
+                    // Keep the clicked point under the pointer.
+                    pane.scrollLeft = fx * big.offsetWidth - (e.clientX - pane.getBoundingClientRect().left);
+                    pane.scrollTop = fy * big.offsetHeight - (e.clientY - pane.getBoundingClientRect().top);
+                }
+            });
+            pane.addEventListener("click", function () { dialog.close(); });
+            root.querySelector("[data-merch-zoom-close]").addEventListener("click", function () { dialog.close(); });
+            dialog.addEventListener("close", function () { big.removeAttribute("src"); });
         }
 
         // PayPal cart buttons. cart.js is loaded once per visit; on later

@@ -33,6 +33,73 @@
     display: block;
     width: 100%;
     height: auto;
+    cursor: zoom-in;
+  }
+}
+
+// Full-screen lightbox for the carousel photos.
+.merch-zoom {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .92);
+  }
+}
+
+body:has(.merch-zoom[open]) {
+  overflow: hidden;
+}
+
+.merch-zoom-pane {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  img {
+    // Auto margins centre the image without clipping it when it overflows.
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: zoom-in;
+  }
+
+  &.is-zoomed img {
+    max-width: none;
+    max-height: none;
+    height: 220%;
+    cursor: zoom-out;
+  }
+}
+
+.merch-zoom-close {
+  position: fixed;
+  top: .5rem;
+  right: .75rem;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $eist-secondary;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .8));
+
+  &:focus-visible {
+    outline: 2px solid $eist-secondary;
+    outline-offset: 2px;
   }
 }
 
