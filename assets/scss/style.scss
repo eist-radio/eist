@@ -479,10 +479,10 @@ table {
   -webkit-overflow-scrolling: touch;
   justify-content: flex-start;
   align-items: center;
-  // Account for header height. In a home screen app (standalone, with the
-  // black-translucent status bar) the header also grows by the safe area
-  // inset, so the menu must clear that too or the first item hides under it.
-  padding-top: calc(80px + env(safe-area-inset-top, 0px));
+  // Clear the fixed header. main.js sets --header-height from the measured
+  // header, which includes the inline player row and the iOS safe area
+  // inset. The fallback covers the moment before the script runs.
+  padding-top: calc(var(--header-height, calc(80px + env(safe-area-inset-top, 0px))) + 1rem);
   padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
 }
 
