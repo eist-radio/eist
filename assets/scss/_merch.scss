@@ -52,6 +52,10 @@
   &::backdrop {
     background: rgba(0, 0, 0, .92);
   }
+
+  &:focus {
+    outline: none;
+  }
 }
 
 body:has(.merch-zoom[open]) {
@@ -73,10 +77,13 @@ body:has(.merch-zoom[open]) {
     cursor: zoom-in;
   }
 
+  // Zoom to the photo's own size (one image pixel per CSS pixel), so it is
+  // never stretched past its real resolution. The minimum stops a large
+  // screen shrinking it instead.
   &.is-zoomed img {
     max-width: none;
     max-height: none;
-    height: 220%;
+    min-height: 100%;
     cursor: zoom-out;
   }
 }

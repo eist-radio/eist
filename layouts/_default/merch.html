@@ -11,10 +11,9 @@
         <div class="merch-track" data-merch-track tabindex="0" aria-label="T-shirt photos">
             {{- range $i, $img := . }}
             {{- $pic := $img.Resize "1600x webp q100" }}
-            {{- $full := $img.Process "webp q100" }}
             <figure class="merch-slide">
                 <img src="{{ $pic.RelPermalink }}" width="{{ $pic.Width }}" height="{{ $pic.Height }}"
-                     data-full="{{ $full.RelPermalink }}"
+                     data-full="{{ $img.RelPermalink }}"
                      alt="{{ $.Title }} photo {{ add $i 1 }}" {{ if gt $i 0 }}loading="lazy"{{ end }}>
             </figure>
             {{- end }}
@@ -28,7 +27,7 @@
             {{- end }}
         </div>
         {{- end }}
-        <dialog class="merch-zoom" data-merch-zoom aria-label="Zoomed photo">
+        <dialog class="merch-zoom" data-merch-zoom aria-label="Zoomed photo" tabindex="-1">
             <button type="button" class="merch-zoom-close" data-merch-zoom-close aria-label="Close">&times;</button>
             <div class="merch-zoom-pane" data-merch-zoom-pane>
                 <img alt="">
@@ -104,6 +103,9 @@
                 big.src = img.dataset.full;
                 big.alt = img.alt;
                 dialog.showModal();
+                // Focus the dialog itself, not the close button: iOS draws a
+                // focus ring on the button otherwise.
+                dialog.focus();
             });
             big.addEventListener("click", function (e) {
                 e.stopPropagation();
@@ -119,7 +121,13 @@
             });
             pane.addEventListener("click", function () { dialog.close(); });
             root.querySelector("[data-merch-zoom-close]").addEventListener("click", function () { dialog.close(); });
-            dialog.addEventListener("close", function () { big.removeAttribute("src"); });
+            dialog.addEventListener("close", function () {
+                big.removeAttribute("src");
+                // The dialog returns focus to the carousel, and iOS draws its
+                // focus outline. The lightbox only opens from a click, so
+                // there is no keyboard position to keep.
+                if (document.activeElement === track) track.blur();
+            });
         }
 
         // PayPal cart buttons. cart.js is loaded once per visit; on later
