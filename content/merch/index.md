@@ -34,6 +34,7 @@ As a small volunteer-run team, we do not have the resources to facilitate delive
 Collection will be available from éist volunteers at plugd records (T12 X9Y9) at the following dates / times, with more to be added:
 
 - Tuesday 15th December    3-5pm
+- Wednesday 16th December  3-5pm
 - Thursday 17th December   3-5pm
 - Friday 18th December     3-5pm
 - Saturday 19th December   11-6pm (DOSE Social)
